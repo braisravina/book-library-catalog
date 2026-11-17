@@ -1,0 +1,677 @@
+{
+  "passed": [
+    "fresh exact MariaDB identity",
+    "normal deployed migrator applies first ten unchanged files",
+    "source",
+    "all original tables nonempty",
+    "every original column fingerprinted",
+    "repeat",
+    "same original exact match",
+    "collection leaves all database records unchanged",
+    "reader privileges SELECT only",
+    "SELECT-only account denies UPDATE",
+    "SELECT-only account denies DELETE",
+    "SELECT-only account denies CREATE",
+    "nonprivate config refused without evidence",
+    "clone-before-migrations",
+    "separate clone preserves every original cell",
+    "normal current migrator applies nine pending versions",
+    "normal current migrator second run no-op",
+    "migrated-source-projection",
+    "migrated original columns and primary keys exactly preserved",
+    "all 29 target tables inventoried",
+    "migration additions require explicit reconciliation",
+    "no original count key or cell mismatches after migrations",
+    "approved synthetic inventory membership collection backfills",
+    "approved-migrated-full",
+    "approved-migrated-repeat",
+    "approved migrated reference exact match",
+    "incomplete evidence refused",
+    "truncated evidence refused",
+    "user-account-status",
+    "user-account-status detected",
+    "user-role-change",
+    "user-role-change detected",
+    "deleted-record",
+    "deleted-record detected",
+    "unexpected-record",
+    "unexpected-record detected",
+    "changed-value",
+    "changed-value detected",
+    "null-empty",
+    "null-empty detected",
+    "unicode-change",
+    "unicode-change detected",
+    "primary-key-change",
+    "primary-key-change detected",
+    "audit-modified",
+    "audit-modified detected",
+    "audit-removed",
+    "audit-removed detected",
+    "audit-unexpected",
+    "audit-unexpected detected",
+    "missing-assignment",
+    "missing-assignment detected against approved reference",
+    "wrong-assignment",
+    "wrong-assignment detected against approved reference",
+    "missing-membership",
+    "missing approved membership detected",
+    "wrong-identity-db",
+    "wrong-identity-db no evidence emitted",
+    "wrong-identity-port",
+    "wrong-identity-port no evidence emitted",
+    "wrong-identity-datadir",
+    "wrong-identity-datadir no evidence emitted",
+    "wrong-identity-hostname",
+    "wrong-identity-hostname no evidence emitted",
+    "wrong-identity-version",
+    "wrong-identity-version no evidence emitted",
+    "wrong-identity-account",
+    "wrong-identity-account no evidence emitted",
+    "wrong-identity-server_id",
+    "wrong-identity-server_id no evidence emitted",
+    "unknown-config",
+    "unknown-config no evidence emitted",
+    "wrong-history-manifest",
+    "wrong-history-manifest no evidence emitted",
+    "missing-config",
+    "missing-config no evidence emitted",
+    "root-refused",
+    "root-refused no evidence emitted",
+    "no-secret-fallback",
+    "no-secret-fallback no evidence emitted",
+    "unexpected-table",
+    "unexpected-table no evidence emitted",
+    "missing-table",
+    "missing-table no evidence emitted",
+    "missing-column",
+    "missing-column no evidence emitted",
+    "covers-valid",
+    "cover helper leaves content permissions mtime unchanged",
+    "covers-repeat",
+    "cover inventories deterministic after sorting",
+    "missing-original",
+    "missing-original no completion marker",
+    "missing-thumbnail",
+    "missing-thumbnail no completion marker",
+    "modified-original",
+    "modified-original no completion marker",
+    "modified-thumbnail",
+    "modified thumbnail detected by source inventory",
+    "unexpected-file",
+    "unexpected added file appears in inventory",
+    "file-removed",
+    "file removal restores source inventory",
+    "symlink-file",
+    "symlink-file no completion marker",
+    "symlink-directory",
+    "symlink-directory no completion marker",
+    "symlink-cover-root",
+    "symlink-cover-root no completion marker",
+    "symlink-referenced",
+    "symlink-referenced no completion marker",
+    "traversal-reference",
+    "traversal-reference no completion marker",
+    "duplicate cover reference rejected by original unique constraint",
+    "types-original",
+    "types-repeat",
+    "binary bigint decimal fractional timestamp JSON deterministic",
+    "binary-change",
+    "binary mutation changes per-column digest",
+    "binary change comparator detects mismatch",
+    "independent known-byte digest nullable_value",
+    "independent known-byte digest binary_value",
+    "independent known-byte digest big_value",
+    "independent known-byte digest decimal_value",
+    "independent known-byte digest ts",
+    "independent known-byte digest dt",
+    "independent known-byte digest text_value",
+    "perf-one-row",
+    "perf-8192-rows-64MiB",
+    "64MiB result streamed under 16MiB PHP limit",
+    "buffered positive control exceeds 16MiB limit",
+    "reader SQL trace captured",
+    "reader SQL trace contains no DDL DML migration commands",
+    "collector never opens migrator root connection",
+    "no credentials or raw synthetic personal cells in evidence",
+    "all evidence files private"
+  ],
+  "metrics": [
+    {
+      "name": "source",
+      "elapsed_s": 0.1254,
+      "resource": {
+        "elapsed_s": 0.08696590799081605,
+        "max_rss_kib": 39032
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "repeat",
+      "elapsed_s": 0.1462,
+      "resource": {
+        "elapsed_s": 0.1082134050084278,
+        "max_rss_kib": 38968
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "clone-before-migrations",
+      "elapsed_s": 0.1969,
+      "resource": {
+        "elapsed_s": 0.14170707199082244,
+        "max_rss_kib": 39008
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "migrated-source-projection",
+      "elapsed_s": 0.178,
+      "resource": {
+        "elapsed_s": 0.12548112600052264,
+        "max_rss_kib": 38960
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "approved-migrated-full",
+      "elapsed_s": 0.1474,
+      "resource": {
+        "elapsed_s": 0.10576670699811075,
+        "max_rss_kib": 39060
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "approved-migrated-repeat",
+      "elapsed_s": 0.1586,
+      "resource": {
+        "elapsed_s": 0.11796730900823604,
+        "max_rss_kib": 39008
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "user-account-status",
+      "elapsed_s": 0.1527,
+      "resource": {
+        "elapsed_s": 0.11138786800438538,
+        "max_rss_kib": 38980
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "user-role-change",
+      "elapsed_s": 0.1494,
+      "resource": {
+        "elapsed_s": 0.10896727099316195,
+        "max_rss_kib": 38852
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "deleted-record",
+      "elapsed_s": 0.1471,
+      "resource": {
+        "elapsed_s": 0.10800178299541585,
+        "max_rss_kib": 38724
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "unexpected-record",
+      "elapsed_s": 0.1502,
+      "resource": {
+        "elapsed_s": 0.11176568300288636,
+        "max_rss_kib": 39124
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "changed-value",
+      "elapsed_s": 0.1438,
+      "resource": {
+        "elapsed_s": 0.1077318799943896,
+        "max_rss_kib": 39036
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "null-empty",
+      "elapsed_s": 0.1375,
+      "resource": {
+        "elapsed_s": 0.10296088999893982,
+        "max_rss_kib": 38952
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "unicode-change",
+      "elapsed_s": 0.1911,
+      "resource": {
+        "elapsed_s": 0.14229202299611643,
+        "max_rss_kib": 38936
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "primary-key-change",
+      "elapsed_s": 0.1563,
+      "resource": {
+        "elapsed_s": 0.11810738900385331,
+        "max_rss_kib": 39036
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "audit-modified",
+      "elapsed_s": 0.1466,
+      "resource": {
+        "elapsed_s": 0.10776780199375935,
+        "max_rss_kib": 38760
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "audit-removed",
+      "elapsed_s": 0.1639,
+      "resource": {
+        "elapsed_s": 0.12207199800468516,
+        "max_rss_kib": 38832
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "audit-unexpected",
+      "elapsed_s": 0.1653,
+      "resource": {
+        "elapsed_s": 0.1190548820013646,
+        "max_rss_kib": 39144
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "missing-assignment",
+      "elapsed_s": 0.1643,
+      "resource": {
+        "elapsed_s": 0.12225439200119581,
+        "max_rss_kib": 39012
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "wrong-assignment",
+      "elapsed_s": 0.1536,
+      "resource": {
+        "elapsed_s": 0.1153454529994633,
+        "max_rss_kib": 38944
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "missing-membership",
+      "elapsed_s": 0.1866,
+      "resource": {
+        "elapsed_s": 0.14355397599865682,
+        "max_rss_kib": 39076
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "wrong-identity-db",
+      "elapsed_s": 0.1096,
+      "resource": {
+        "elapsed_s": 0.0645800229976885,
+        "max_rss_kib": 38836
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 1
+    },
+    {
+      "name": "wrong-identity-port",
+      "elapsed_s": 0.1123,
+      "resource": {
+        "elapsed_s": 0.07044835500710178,
+        "max_rss_kib": 38988
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 1
+    },
+    {
+      "name": "wrong-identity-datadir",
+      "elapsed_s": 0.1169,
+      "resource": {
+        "elapsed_s": 0.06983754099928774,
+        "max_rss_kib": 38988
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 1
+    },
+    {
+      "name": "wrong-identity-hostname",
+      "elapsed_s": 0.1163,
+      "resource": {
+        "elapsed_s": 0.07341553400328849,
+        "max_rss_kib": 39052
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 1
+    },
+    {
+      "name": "wrong-identity-version",
+      "elapsed_s": 0.1139,
+      "resource": {
+        "elapsed_s": 0.07243709599424619,
+        "max_rss_kib": 38996
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 1
+    },
+    {
+      "name": "wrong-identity-account",
+      "elapsed_s": 0.1148,
+      "resource": {
+        "elapsed_s": 0.0686638319893973,
+        "max_rss_kib": 38876
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 1
+    },
+    {
+      "name": "wrong-identity-server_id",
+      "elapsed_s": 0.1125,
+      "resource": {
+        "elapsed_s": 0.06977870300761424,
+        "max_rss_kib": 38944
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 1
+    },
+    {
+      "name": "unknown-config",
+      "elapsed_s": 0.1062,
+      "resource": {
+        "elapsed_s": 0.07530566900095437,
+        "max_rss_kib": 38524
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 1
+    },
+    {
+      "name": "wrong-history-manifest",
+      "elapsed_s": 0.1411,
+      "resource": {
+        "elapsed_s": 0.0884200299915392,
+        "max_rss_kib": 38996
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 1
+    },
+    {
+      "name": "missing-config",
+      "elapsed_s": 0.103,
+      "resource": {
+        "elapsed_s": 0.06379266700241715,
+        "max_rss_kib": 38616
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 1
+    },
+    {
+      "name": "root-refused",
+      "elapsed_s": 0.1016,
+      "resource": {
+        "elapsed_s": 0.06344234100834001,
+        "max_rss_kib": 38692
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 1
+    },
+    {
+      "name": "no-secret-fallback",
+      "elapsed_s": 0.1026,
+      "resource": {
+        "elapsed_s": 0.0642078630044125,
+        "max_rss_kib": 38772
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 1
+    },
+    {
+      "name": "unexpected-table",
+      "elapsed_s": 0.1113,
+      "resource": {
+        "elapsed_s": 0.06809061800595373,
+        "max_rss_kib": 38844
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 1
+    },
+    {
+      "name": "missing-table",
+      "elapsed_s": 0.1049,
+      "resource": {
+        "elapsed_s": 0.06611924699973315,
+        "max_rss_kib": 38900
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 1
+    },
+    {
+      "name": "missing-column",
+      "elapsed_s": 0.1281,
+      "resource": {
+        "elapsed_s": 0.09017439399030991,
+        "max_rss_kib": 39104
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 1
+    },
+    {
+      "name": "covers-valid",
+      "elapsed_s": 0.1471,
+      "resource": {
+        "elapsed_s": 0.09902787899773102,
+        "max_rss_kib": 38856
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "covers-repeat",
+      "elapsed_s": 0.145,
+      "resource": {
+        "elapsed_s": 0.09996099599811714,
+        "max_rss_kib": 39032
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "missing-original",
+      "elapsed_s": 0.1159,
+      "resource": {
+        "elapsed_s": 0.08706548399641179,
+        "max_rss_kib": 38992
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 1
+    },
+    {
+      "name": "missing-thumbnail",
+      "elapsed_s": 0.1395,
+      "resource": {
+        "elapsed_s": 0.09448315600457136,
+        "max_rss_kib": 39072
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 1
+    },
+    {
+      "name": "modified-original",
+      "elapsed_s": 0.161,
+      "resource": {
+        "elapsed_s": 0.11378203700587619,
+        "max_rss_kib": 38960
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 1
+    },
+    {
+      "name": "modified-thumbnail",
+      "elapsed_s": 0.1266,
+      "resource": {
+        "elapsed_s": 0.08584469200286549,
+        "max_rss_kib": 38948
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "unexpected-file",
+      "elapsed_s": 0.124,
+      "resource": {
+        "elapsed_s": 0.08311498700641096,
+        "max_rss_kib": 39008
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "file-removed",
+      "elapsed_s": 0.1312,
+      "resource": {
+        "elapsed_s": 0.08775665699795354,
+        "max_rss_kib": 39180
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "symlink-file",
+      "elapsed_s": 0.1347,
+      "resource": {
+        "elapsed_s": 0.08934518699243199,
+        "max_rss_kib": 39024
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 1
+    },
+    {
+      "name": "symlink-directory",
+      "elapsed_s": 0.1397,
+      "resource": {
+        "elapsed_s": 0.09535303499433212,
+        "max_rss_kib": 38840
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 1
+    },
+    {
+      "name": "symlink-cover-root",
+      "elapsed_s": 0.1384,
+      "resource": {
+        "elapsed_s": 0.09046645600756165,
+        "max_rss_kib": 38920
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 1
+    },
+    {
+      "name": "symlink-referenced",
+      "elapsed_s": 0.146,
+      "resource": {
+        "elapsed_s": 0.0987335730023915,
+        "max_rss_kib": 39120
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 1
+    },
+    {
+      "name": "traversal-reference",
+      "elapsed_s": 0.1552,
+      "resource": {
+        "elapsed_s": 0.10580754400871228,
+        "max_rss_kib": 39136
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 1
+    },
+    {
+      "name": "types-original",
+      "elapsed_s": 0.1093,
+      "resource": {
+        "elapsed_s": 0.07015471601334866,
+        "max_rss_kib": 39200
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "types-repeat",
+      "elapsed_s": 0.1132,
+      "resource": {
+        "elapsed_s": 0.07421360901207663,
+        "max_rss_kib": 38912
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "binary-change",
+      "elapsed_s": 0.1178,
+      "resource": {
+        "elapsed_s": 0.07697049299895298,
+        "max_rss_kib": 39168
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "perf-one-row",
+      "elapsed_s": 0.1132,
+      "resource": {
+        "elapsed_s": 0.07133858300221618,
+        "max_rss_kib": 38904
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    },
+    {
+      "name": "perf-8192-rows-64MiB",
+      "elapsed_s": 0.7021,
+      "resource": {
+        "elapsed_s": 0.6667160529905232,
+        "max_rss_kib": 38864
+      },
+      "php_peak_bytes": 2097152,
+      "exit": 0
+    }
+  ],
+  "identity": {
+    "datadir": "/tmp/dla-fingerprint-validation.AeTcHaLh/db/",
+    "port": "33974",
+    "version": "11.4.13-MariaDB-log",
+    "server_id": "891741"
+  }
+}
