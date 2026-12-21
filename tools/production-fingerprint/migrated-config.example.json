@@ -1,0 +1,127 @@
+{
+  "host": "REPLACE_VERIFIED_DB_DNS",
+  "port": 3306,
+  "database": "REPLACE_rehearsal",
+  "username": "REPLACE_RUNTIME_ACCOUNT",
+  "password_file": "/evidence/lab-password",
+  "expected_identity": {
+    "db": "REPLACE_rehearsal",
+    "port": "3306",
+    "datadir": "/var/lib/mysql/",
+    "hostname": "REPLACE_VERIFIED_SERVER_HOSTNAME",
+    "version": "REPLACE_EXACT_11.4.13-MariaDB_VERSION",
+    "account": "REPLACE_RUNTIME_ACCOUNT@REPLACE_MATCHED_HOST",
+    "server_id": "REPLACE_VERIFIED_SERVER_ID"
+  },
+  "expected_tables": [
+    "audit_log",
+    "authors",
+    "categories",
+    "collection_items",
+    "collections",
+    "copies",
+    "covers",
+    "edition_contributors",
+    "editions",
+    "household_members",
+    "households",
+    "inventory_transfer_items",
+    "inventory_transfers",
+    "invitation_households",
+    "invitations",
+    "loans",
+    "locations",
+    "login_attempts",
+    "metadata_records",
+    "publishers",
+    "roles",
+    "schema_migration_attempts",
+    "schema_migrations",
+    "settings",
+    "users",
+    "wishlist_items",
+    "work_authors",
+    "work_categories",
+    "works"
+  ],
+  "expected_migrations": [
+    {
+      "version": "2026_10_10_000001_create_identity_tables",
+      "checksum": "2f490123300665a7c3ecf0afd06469ae1e11daee4486b6668eb88e9540eb60de"
+    },
+    {
+      "version": "2026_10_10_000002_create_catalogue_tables",
+      "checksum": "7859589eb533afe4838fdbc2b9c8f4a80ef28fe1c7aad9b2779755b4ab3c1da4"
+    },
+    {
+      "version": "2026_10_10_000003_create_holdings_tables",
+      "checksum": "8b7f06d350ee8b01a21c21867405c8aeb4ddcb654dae4db787bcb759a88e9468"
+    },
+    {
+      "version": "2026_10_10_000004_create_audit_log",
+      "checksum": "2a9a8dbc844743b8d86486b2a4d9fdc4c98c7258f90bcc36974ba3d7fe1bbab0"
+    },
+    {
+      "version": "2026_10_10_000005_add_catalogue_browse_indexes",
+      "checksum": "60a39b163add26a88838aaf443b30bc77b9503f0f94d2b7038780e88f8140646"
+    },
+    {
+      "version": "2026_10_10_215610_add_row_versions",
+      "checksum": "f1bd8dbdf36c75090de099d68ea056c94108c89c38cc5100ccbba9be9228d5f6"
+    },
+    {
+      "version": "2026_10_13_155738_create_loans_table",
+      "checksum": "dc27cc81435756651c20a56043de578e6fc71192feacaf60f10945c330af9fce"
+    },
+    {
+      "version": "2026_10_13_155739_create_wishlist_items_table",
+      "checksum": "962ff21c936c8bad159c640ce2bf16b2b129d3b00979a587efa7107a67ba3b24"
+    },
+    {
+      "version": "2026_10_13_155740_add_collection_indexes",
+      "checksum": "a29135da6954550e42f6c3ea5e4864b2bdb5ae05b1a9754be1436fb231943686"
+    },
+    {
+      "version": "2026_10_14_090000_harden_invitations",
+      "checksum": "2d69961a57f8dd40ee79f3ec7ab2a172ee1dff0c680820a8df3aee1167e600b8"
+    },
+    {
+      "version": "2026_11_13_180000_create_households",
+      "checksum": "449979cc2e4887b2072eaf0a3fa85c934248c7e2e6f9019a387b48242b1450fc"
+    },
+    {
+      "version": "2026_11_13_180001_add_household_to_inventory",
+      "checksum": "98950bd54bf51586855009ab57ecd066005dcf2a28f257993998e2d4205434c2"
+    },
+    {
+      "version": "2026_11_13_180002_backfill_default_household",
+      "checksum": "bc2cd103900bc65ee2b4428336a77e8b52be22efc99d2438c29ab2945ba34dc6"
+    },
+    {
+      "version": "2026_11_14_100000_scope_inventory_codes_to_households",
+      "checksum": "e132f94ad8772f6d6ded2c97057188981645f9b65abdb8221cebac00847f85f5"
+    },
+    {
+      "version": "2026_11_14_100001_add_household_to_collections",
+      "checksum": "de75e44d3e0b65d88cd3bda09a9e61c17278db7738d7f465f0c51db4d63e2908"
+    },
+    {
+      "version": "2026_11_14_100002_backfill_shared_collection_households",
+      "checksum": "f73bd34a0b391d12a60412d63aa134581498c39115b98f09f9fe958913966f55"
+    },
+    {
+      "version": "2026_11_14_100003_create_invitation_households",
+      "checksum": "0b21b775c3e3bfb2bac933be73641b18e661dbeaaac158fa06a73683173f2dae"
+    },
+    {
+      "version": "2026_11_15_100000_create_inventory_transfers",
+      "checksum": "62c777bc1c6865a1af81d971abba57795ef6860800f012ff498af7116026c25f"
+    },
+    {
+      "version": "2026_11_15_100001_add_location_row_versions",
+      "checksum": "5a8733daa3197301e35c00bd4ca17bada50fd7abef4f2cc5c9321537755479c6"
+    }
+  ],
+  "source": false,
+  "cover_root": "/covers"
+}
