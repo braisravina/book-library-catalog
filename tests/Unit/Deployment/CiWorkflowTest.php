@@ -252,6 +252,24 @@ final class CiWorkflowTest extends TestCase
         }
     }
 
+    /**
+     * The suite fails on every notice, warning, deprecation and risky test,
+     * with full error reporting: expected low-level diagnostics are handled
+     * at the call that raises them, never by relaxing the configuration.
+     */
+    public function testPhpUnitConfigurationStaysStrict(): void
+    {
+        $config = simplexml_load_file(self::path('phpunit.xml'));
+        self::assertNotFalse($config);
+        foreach (['failOnRisky', 'failOnWarning', 'failOnDeprecation', 'failOnNotice'] as $attribute) {
+            self::assertSame('true', (string) $config[$attribute], $attribute);
+        }
+        $ini = $config->xpath('/phpunit/php/ini[@name="error_reporting"]');
+        self::assertIsArray($ini);
+        self::assertCount(1, $ini);
+        self::assertSame('-1', (string) $ini[0]['value']);
+    }
+
     public function testEveryProjectCheckRuns(): void
     {
         $runs = implode("\n", array_map(static fn (array $s): string => $s[1]['run'] ?? '', self::steps()));

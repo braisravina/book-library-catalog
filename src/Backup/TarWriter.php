@@ -67,7 +67,12 @@ final class TarWriter
     public function close(): void
     {
         $this->write(str_repeat("\0", 1024));
-        if (!gzclose($this->gz)) {
+        // zlib buffers output, so a write can fail only when the buffer is
+        // flushed, and gzclose() reports success even then: fflush() is the
+        // call that returns the result. The handle is closed either way.
+        $flushed = fflush($this->gz);
+        $closed = gzclose($this->gz);
+        if (!$flushed || !$closed) {
             throw new BackupException('Cannot finish archive');
         }
     }
@@ -105,7 +110,15 @@ final class TarWriter
 
     private function write(string $bytes): void
     {
-        if ($bytes !== '' && gzwrite($this->gz, $bytes) !== strlen($bytes)) {
+        if ($bytes === '') {
+            return;
+        }
+        // Since PHP 8.4.29 a failed write to a zlib stream (e.g. ENOSPC)
+        // raises E_NOTICE and returns false. The failure is reported as a
+        // BackupException below, so only this call's diagnostic is silenced;
+        // false, 0 and short writes all fail the archive.
+        $written = @gzwrite($this->gz, $bytes);
+        if ($written !== strlen($bytes)) {
             throw new BackupException('Write error (disk full?)');
         }
     }

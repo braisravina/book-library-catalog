@@ -58,6 +58,50 @@ final class TarTest extends TestCase
         self::assertSame(['covers/ab/x.jpg', 'manifest.json', 'empty'], $listing);
     }
 
+    /**
+     * A full device (ENOSPC) fails the archive with a BackupException and no
+     * reportable diagnostic: PHP >= 8.4.29 raises E_NOTICE from gzwrite(),
+     * which failOnNotice would otherwise turn into a failed run.
+     */
+    public function testWriteToAFullDeviceFailsWithoutUnsuppressedDiagnostics(): void
+    {
+        $this->requireFullDevice();
+        $reported = [];
+        set_error_handler(static function (int $level, string $message) use (&$reported): bool {
+            if ((error_reporting() & $level) !== 0) {
+                $reported[] = $message;
+            }
+
+            return true;
+        });
+        try {
+            $tar = new TarWriter('/dev/full');
+            try {
+                $tar->addString('database.sql', random_bytes(4 << 20));
+                self::fail('Writing to a full device succeeded');
+            } catch (BackupException $e) {
+                self::assertSame('Write error (disk full?)', $e->getMessage());
+            }
+        } finally {
+            restore_error_handler();
+        }
+        self::assertSame([], $reported, 'Only the failing gzwrite() call is silenced, nothing escapes');
+    }
+
+    /**
+     * zlib accepts a small write into its buffer and only fails when it is
+     * flushed; gzclose() reports success even then, so close() must not.
+     */
+    public function testBufferedWriteFailureIsReportedOnClose(): void
+    {
+        $this->requireFullDevice();
+        $tar = new TarWriter('/dev/full');
+        $tar->addString('manifest.json', '{}');
+        $this->expectException(BackupException::class);
+        $this->expectExceptionMessage('Cannot finish archive');
+        $tar->close();
+    }
+
     public function testUnsafeNamesAreRejected(): void
     {
         foreach (['../x', 'a/../b', '/etc/passwd', 'a//b', 'a/./b', '.hidden', 'a\\b', "a\0b", 'a b', str_repeat('a', 101), '', 'covers/..', 'a/'] as $name) {
@@ -129,5 +173,13 @@ final class TarTest extends TestCase
         file_put_contents($file, "-- something else\n");
         $this->expectException(BackupException::class);
         iterator_to_array(DumpReader::statements($file));
+    }
+
+    /** Linux CI runners have /dev/full; a skip is reported (--fail-on-skipped), never passed silently. */
+    private function requireFullDevice(): void
+    {
+        if (!is_writable('/dev/full')) {
+            self::markTestSkipped('/dev/full (simulated ENOSPC) is not available');
+        }
     }
 }

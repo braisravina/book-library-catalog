@@ -609,7 +609,12 @@ See [docs/OPERATIONS.md](docs/OPERATIONS.md) for the operator's view.
   conservative names (`TarPath`), mode 0600, mtime 0. The reader rejects
   everything else (links, devices, directories, extended headers,
   duplicates, bad checksums, truncation, size limits), and its callback
-  never touches the filesystem itself.
+  never touches the filesystem itself. The writer fails on any failed or
+  short write (`BackupException`); since PHP 8.4.29 such a write (e.g.
+  ENOSPC) also raises an `E_NOTICE`, silenced only on that `gzwrite()`
+  call because its result is checked. `close()` flushes explicitly,
+  because `gzclose()` reports success even when zlib's buffered output
+  could not be written.
 - **`BackupCreator`.** Writes the dump to a temporary file, then archives
   `database.sql`, the covers and `manifest.json` (last). It hashes while
   writing, fsyncs, **verifies the finished temporary archive**, writes the
